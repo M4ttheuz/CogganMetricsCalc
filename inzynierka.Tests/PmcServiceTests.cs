@@ -101,7 +101,7 @@ public class PmcServiceTests : IDisposable
     {
         // Arrange: Dwa treningi tego samego dnia (np. dojazd + wyścig)
         int userId = 2;
-        var date = DateTime.UtcNow.AddDays(-1);
+        var date = DateTime.UtcNow.Date.AddDays(-1);
 
         _context.Activities.AddRange(
             new Activity
@@ -180,7 +180,7 @@ public class PmcServiceTests : IDisposable
 
         _context.DailyMetrics.AddRange(
             new DailyMetric { UserId = userId, Date = today.AddDays(-100), TotalTss = 80m, Ctl = 20m, Atl = 30m, Tsb = -10m },
-            new DailyMetric { UserId = userId, Date = today.AddDays(-10), TotalTss = 60m, Ctl = 25m, Atl = 28m, Tsb = -3m },
+            new DailyMetric { UserId = userId, Date = today.AddDays(-1), TotalTss = 60m, Ctl = 25m, Atl = 28m, Tsb = -3m },
             new DailyMetric { UserId = userId, Date = today, TotalTss = 0m, Ctl = 24m, Atl = 24m, Tsb = 0m }
         );
         await _context.SaveChangesAsync();

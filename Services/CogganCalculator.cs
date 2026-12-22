@@ -19,10 +19,8 @@ public class CogganCalculator : ICogganCalculator
         double effectiveDuration = durationSeconds > 0 ? durationSeconds : cleanPower.Count;
         int workKj = (int)Math.Round((avgPower * effectiveDuration) / 1000.0);
 
-        // 1. Obliczanie średniej kroczącej 30s
         if (cleanPower.Count < 30)
         {
-            // Trening za krótki na rzetelne NP
             return new CogganCalculationResult(avgPower, null, null, workKj, avgPower, maxPower);
         }
 
@@ -36,12 +34,10 @@ public class CogganCalculator : ICogganCalculator
             rollingAverages30s.Add(currentSum / 30.0);
         }
 
-        // 2. Podnoszenie średnich do 4. potęgi, uśrednienie i pierwiastek 4. stopnia
         double sumPow4 = rollingAverages30s.Sum(val => Math.Pow(val, 4));
         double avgPow4 = sumPow4 / rollingAverages30s.Count;
         int np = (int)Math.Round(Math.Pow(avgPow4, 0.25));
 
-        // 3. Obliczanie IF oraz TSS (wymaga FTP > 0)
         decimal? intensityFactor = null;
         decimal? tss = null;
 
@@ -50,8 +46,6 @@ public class CogganCalculator : ICogganCalculator
             double ifVal = (double)np / userFtp;
             intensityFactor = Math.Round((decimal)ifVal, 3);
 
-            // Wzór Coggana: TSS = (s * NP * IF) / (FTP * 3600) * 100
-            // Jeśli durationSeconds nie zostało przekazane, używamy długości strumienia próbek
             double tssVal = (effectiveDuration * np * ifVal) / (userFtp * 3600.0) * 100.0;
             tss = Math.Round((decimal)tssVal, 1);
         }
@@ -129,7 +123,6 @@ public class CogganCalculator : ICogganCalculator
         {
             if (n < duration) continue;
 
-            // Inicjalizacja sumy dla pierwszego okna
             long currentWindowSum = 0;
             for (int i = 0; i < duration; i++)
             {
@@ -138,7 +131,6 @@ public class CogganCalculator : ICogganCalculator
 
             long maxWindowSum = currentWindowSum;
 
-            // Przesuwanie okna w O(N)
             for (int i = duration; i < n; i++)
             {
                 currentWindowSum += watts[i] - watts[i - duration];
@@ -165,7 +157,6 @@ public class CogganCalculator : ICogganCalculator
         int n = watts.Length;
         var curve = new List<int>();
 
-        // Dokładnie te same 13 punktów co w ActivityController
         int[] keyDurations = { 5, 15, 30, 60, 120, 300, 420, 600, 900, 1200, 1800, 2400, 3600 };
 
         foreach (var d in keyDurations)

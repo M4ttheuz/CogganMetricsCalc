@@ -19,12 +19,12 @@ public class RegisterViewModel
     public string ConfirmPassword { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Podaj aktualną masę ciała")]
-    [Range(35, 200, ErrorMessage = "Waga musi mieścić się w przedziale 35 - 200 kg")]
+    [Range(35.0, 200.0, ErrorMessage = "Waga musi mieścić się w przedziale 35 - 200 kg")]
     public decimal WeightKg { get; set; }
 
     [Required(ErrorMessage = "Podaj aktualne FTP")]
-    [Range(50, 600, ErrorMessage = "FTP musi mieścić się w przedziale 50 - 600 W")]
-    public int InitialFtp { get; set; }
+    [Range(50.0, 600.0, ErrorMessage = "FTP musi mieścić się w przedziale 50 - 600 W")]
+    public double InitialFtp { get; set; }
 }
 
 public class LoginViewModel

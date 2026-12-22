@@ -100,7 +100,6 @@ public class CogganCalculatorTests
 
         // Act
         // 1. Gdybyśmy zsumowali bez wiedzy o czasie: 60 * 200 / 1000 = 12 kJ (błąd!)
-        // 2. Twój kalkulator uwzględniający durationSeconds (300 s):
         var result = _calculator.Calculate(rawSparseStream, userFtp: 250, durationSeconds: 300);
 
         // Assert
@@ -110,7 +109,7 @@ public class CogganCalculatorTests
     [Fact]
     public void ClassifyPhenotype_DominantSprint_ClassifiedAsSprinter()
     {
-        // Arrange: Wybitna moc 5s (22 W/kg -> Score 5) przy przeciętnym progu FTP (3.0 W/kg -> Score 2)
+        // Arrange: Wybitna moc 5s (22 W/kg, score 5) przy przeciętnym progu FTP (3.0 W/kg, score 2)
         double wkg5s = 22.0;
         double wkg1m = 7.5;
         double wkg5m = 3.8;

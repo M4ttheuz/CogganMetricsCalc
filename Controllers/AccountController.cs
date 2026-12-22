@@ -65,7 +65,7 @@ public class AccountController : Controller
             var ftpEntry = new UserFtpHistory
             {
                 UserId = user.Id,
-                FtpValue = model.InitialFtp,
+                FtpValue = (int)model.InitialFtp,
                 EffectiveDate = initialDate
             };
 
