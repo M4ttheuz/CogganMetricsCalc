@@ -21,9 +21,7 @@
         </div>
     }
 
-    <!-- 1. GÓRNY PASEK STATUSU / METRYKI KLUCZOWE -->
     <div class="row g-3 mb-4">
-        <!-- FTP -->
         <div class="col-xl-3 col-sm-6">
             <div class="card h-100 p-3">
                 <div class="d-flex justify-content-between align-items-start">
@@ -53,12 +51,11 @@
             </div>
         </div>
 
-        <!-- CTL / Fitness -->
         <div class="col-xl-3 col-sm-6">
             <div class="card h-100 p-3">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
-                        <div class="metric-label">Forma (CTL)</div>
+                        <div class="metric-label">Forma</div>
                         <h3 class="fw-bold mb-0 mt-1 text-info tabular-nums">@Model.TodayCtl</h3>
                     </div>
                     <div class="kpi-icon bg-info bg-opacity-10 text-info">
@@ -69,12 +66,11 @@
             </div>
         </div>
 
-        <!-- ATL / Fatigue -->
         <div class="col-xl-3 col-sm-6">
             <div class="card h-100 p-3">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
-                        <div class="metric-label">Zmęczenie (ATL)</div>
+                        <div class="metric-label">Zmęczenie</div>
                         <h3 class="fw-bold mb-0 mt-1 text-danger tabular-nums">@Model.TodayAtl</h3>
                     </div>
                     <div class="kpi-icon bg-danger bg-opacity-10 text-danger">
@@ -85,28 +81,24 @@
             </div>
         </div>
 
-        <!-- TSB / Freshness -->
         <div class="col-xl-3 col-sm-6">
             <div class="card h-100 p-3">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
-                        <div class="metric-label">Balans (TSB)</div>
+                        <div class="metric-label">Balans</div>
                         <h3 class="fw-bold mb-0 mt-1 tabular-nums @(Model.TodayTsb >= 0 ? "text-success" : "text-warning")">
                             @(Model.TodayTsb > 0 ? "+" : "")@Model.TodayTsb
                         </h3>
                     </div>
                     <span class="badge @Model.FormBadgeClass px-2 py-1 small rounded-pill">@Model.FormStatus</span>
                 </div>
-                <div class="mt-3 text-muted small">CTL − ATL (Gotowość startowa)</div>
+                <div class="mt-3 text-muted small">Forma - Zmęczenie (Gotowość startowa)</div>
             </div>
         </div>
     </div>
 
-    <!-- 2. GŁÓWNA ZAWARTOŚĆ -->
     <div class="row g-4">
-        <!-- LEWA KOLUMNA: PODSUMOWANIE TYGODNIA I IMPORT -->
         <div class="col-lg-4">
-            <!-- Skrót do wgrywania -->
             <div class="card upload-cta-card mb-4 text-white">
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center mb-2">
@@ -120,7 +112,6 @@
                 </div>
             </div>
 
-            <!-- Podsumowanie 7 dni -->
             <div class="card">
                 <div class="card-header py-3">
                     <h6 class="fw-bold mb-0 text-white">
@@ -137,14 +128,13 @@
                         <span class="fw-bold tabular-nums">@Model.WeeklyDistanceKm km</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center pt-3 pb-1">
-                        <span class="text-muted small"><i class="bi bi-stopwatch text-warning me-2"></i>Czas w siodle</span>
+                        <span class="text-muted small"><i class="bi bi-stopwatch text-warning me-2"></i>Czas treningu</span>
                         <span class="fw-bold tabular-nums">@($"{totalHours}h {minutes:D2}m")</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- PRAWA KOLUMNA: OSTATNIE AKTYWNOŚCI -->
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">

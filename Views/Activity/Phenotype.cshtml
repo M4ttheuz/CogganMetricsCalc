@@ -6,7 +6,6 @@
 <div class="container-fluid px-0 py-2">
     <div class="row justify-content-center">
         <div class="col-lg-10">
-            <!-- KARTA OPISU FENOTYPU -->
             <div class="card mb-4 text-center p-4">
                 <div class="card-body">
                     <span class="badge @Model.BadgeColor fs-6 px-3 py-2 mb-3">@Model.PhenotypeName</span>
@@ -17,7 +16,6 @@
                 </div>
             </div>
 
-            <!-- KAFELKI W/KG DLA KLUCZOWYCH CZASÓW -->
             <div class="row g-3 mb-4">
                 <div class="col-md-3 col-6">
                     <div class="card text-center p-3 h-100">
@@ -53,7 +51,6 @@
                 </div>
             </div>
 
-            <!-- WYKRES RADAROWY -->
             <div class="card p-4 text-center">
                 <div class="card-header bg-transparent border-0 pb-0">
                     <h5 class="fw-bold mb-0 text-white d-flex align-items-center justify-content-center">
@@ -73,7 +70,6 @@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // Globalne ustawienia Chart.js pod ciemny motyw
         Chart.defaults.color = '#94a3b8';
         Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
         Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -121,7 +117,7 @@
                         suggestedMax: 5,
                         ticks: {
                             stepSize: 1,
-                            display: false // Ukrywamy liczby na osi radialnej dla czystszego wyglądu
+                            display: false
                         }
                     }
                 },

@@ -41,7 +41,6 @@ public class ActivityService : IActivityService
             throw new InvalidOperationException("Ten plik treningowy został już wcześniej przez Ciebie wgrany.");
         }
 
-        // Pobranie historii progów FTP
         var ftpHistory = await _context.UserFtpHistories
             .Where(f => f.UserId == userId)
             .OrderByDescending(f => f.EffectiveDate)
@@ -53,7 +52,6 @@ public class ActivityService : IActivityService
 
         if (effectiveFtp <= 0) effectiveFtp = fallbackFtp;
 
-        // Pobranie historii masy ciała dla właściwej daty treningu
         var weightHistory = await _context.UserWeightHistories
             .Where(w => w.UserId == userId)
             .OrderByDescending(w => w.EffectiveDate)

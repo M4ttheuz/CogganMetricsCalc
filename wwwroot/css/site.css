@@ -8,7 +8,6 @@
     --text-bright: #f8fafc;
     --text-dim: #94a3b8;
     --card-radius: 14px;
-    /* Sportowe akcenty */
     --accent-blue: #38bdf8;
     --accent-red: #fb7185;
     --accent-amber: #fbbf24;
@@ -21,7 +20,6 @@ body {
     color: var(--bs-body-color);
 }
 
-/* Globalne nadpisania Bootstrapa dla spójności ciemnego motywu na wszystkich widokach */
 .text-dark {
     color: var(--text-bright) !important;
 }
@@ -40,11 +38,10 @@ body {
     color: var(--text-bright) !important;
 }
 
-.border, .border-bottom, .border-top {
+.border, .border-bottom, .border-top, .border-subtle {
     border-color: var(--border-subtle) !important;
 }
 
-/* Kafelki dashboardu i karty */
 .card {
     border-radius: var(--card-radius);
     border: 1px solid var(--border-subtle) !important;
@@ -63,18 +60,26 @@ body {
     background-color: var(--card-bg) !important;
     border-top-left-radius: var(--card-radius) !important;
     border-top-right-radius: var(--card-radius) !important;
-    border-bottom: 1px solid var(--border-subtle) !important;
+    border-bottom: 1px solid var(--border-subtle);
     font-weight: 600;
     color: var(--text-bright);
 }
 
-/* Karta masowego importu */
+.card .table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border-subtle);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+}
+
+    .card .table > tbody:last-child > tr:last-child > * {
+        border-bottom: 0;
+    }
+
 .upload-cta-card {
     background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
-/* Ikony w górnych kafelkach KPI na Dashboardzie */
 .kpi-icon {
     width: 42px;
     height: 42px;
@@ -85,7 +90,6 @@ body {
     font-size: 1.2rem;
 }
 
-/* Górne kafelki metryk w widoku Details (KPI) - scalone */
 .metric-tile {
     border-radius: var(--card-radius);
     background: var(--card-bg);
@@ -137,7 +141,6 @@ body {
     margin-top: 0.25rem;
 }
 
-/* Kafelki rekordów mocy (Peak watts) - scalone */
 .peak-pill {
     background: var(--surface-dark);
     border: 1px solid var(--border-subtle);
@@ -159,7 +162,6 @@ body {
     color: var(--text-dim);
 }
 
-/* Lista ostatnich aktywności i pastylki (NP, TSS, IF) */
 .list-group-item {
     background-color: transparent !important;
     color: var(--text-bright);
@@ -195,11 +197,6 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* Nawigacja i Mapa */
-.navbar-nav .nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
 #activityMap {
     height: 380px;
     width: 100%;
@@ -215,7 +212,6 @@ body {
     transition: all 0.05s ease-out;
 }
 
-/* Wykresy i kontenery */
 .auth-icon {
     font-size: 2.5rem;
 }
@@ -249,7 +245,6 @@ body {
     max-width: 450px;
 }
 
-/* Strefa Uploadu (.fit) */
 .upload-drop-zone {
     background-color: var(--surface-dark);
     border-color: rgba(255, 255, 255, 0.15) !important;
@@ -335,7 +330,6 @@ body {
         font-weight: 600;
     }
 
-/* Wyróżniony przycisk Import FIT w menu */
 .nav-link-upload {
     border: 1px dashed rgba(56, 189, 248, 0.35);
     color: var(--accent-blue) !important;
@@ -367,6 +361,12 @@ body {
         background-color: var(--accent-red);
         color: #fff;
     }
+
+@media (max-width: 991.98px) {
+    .nav-auth-divider {
+        border-top: 1px solid var(--border-subtle);
+    }
+}
 
 .footer-velo {
     background-color: var(--surface-dark);
